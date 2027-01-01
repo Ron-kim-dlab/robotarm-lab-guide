@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>출발 조건 테스트</title>
+<label>앞 물체와의 거리
+<select id="distance">
+  <option value="">값 없음</option>
+  <option value="45">45cm</option>
+  <option value="30">30cm</option>
+  <option value="20">20cm</option>
+</select></label>
+<button id="go">출발 요청</button>
+<button id="stop">정지</button>
+<p id="msg" aria-live="polite">모의 실행 · 대기</p>
+<script>
+const pick = id => document.getElementById(id);
+let count = 0, timer = null;
+function stopNow(reason) {
+  clearTimeout(timer);
+  timer = null;
+  pick("go").disabled = false;
+  pick("msg").textContent = reason + " / 승인 " + count + "회";
+}
+function check() {
+  const cm = Number(pick("distance").value);
+  if (!Number.isFinite(cm) || cm <= 0) return "값 없음 · 출발 금지";
+  if (cm <= 30) return "가까움 · 정지";
+  return "";
+}
+pick("distance").onchange = () => stopNow(check() || "거리 확인 · 대기");
+pick("stop").onclick = () => stopNow("직접 정지");
+pick("go").onclick = () => {
+  if (timer !== null) return;
+  const reason = check();
+  if (reason) return stopNow(reason);
+  count += 1;
+  pick("go").disabled = true;
+  pick("msg").textContent = "모의 이동 중";
+  timer = setTimeout(() => stopNow("시간 종료 · 정지"), 1000);
+};
+</script>
+</html>

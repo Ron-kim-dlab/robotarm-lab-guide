@@ -8,3 +8,5 @@
 - 내 작업 폴더는 `Workspace/RobotArm`
 - AI가 먼저 읽을 파일은 [AGENTS.md](AGENTS.md)
 - 조별 교안은 `Guides/B조_프로젝트_가이드.md`
+
+[B조 전체 실습](B조_프로젝트_가이드.md) · [예제](examples/) · [API](API.md) · [교사](TEACHER.md)
